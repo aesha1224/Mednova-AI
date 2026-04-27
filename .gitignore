@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+node_modules/
+.next/
+out/
+
+medirag.db
+*.db
+
+.env.local

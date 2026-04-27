@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌑 ROOT VARIABLES (SYNC WITH TAILWIND CONFIG) */
+:root {
+  --background: #0A1529;
+  --surface: #0F1B35;
+  --card: #1A2847;
+
+  --primary: #5B3EFF;
+  --accent: #00D4FF;
+  --highlight: #7B5FFF;
+
+  --text-main: #FFFFFF;
+  --text-secondary: #A0A9C0;
+}
+
+/* 🌌 GLOBAL BASE */
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--background);
+  color: var(--text-main);
+  font-family: "Source Sans 3", sans-serif;
+}
+
+/* 🌑 RESET */
+* {
+  box-sizing: border-box;
+}
+
+/* ✨ SMOOTH ENTRY ANIMATION */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: revealUp 420ms ease-out;
+}
+
+/* 🌌 AI BACKGROUND (IMPORTANT CHANGE) */
+.ai-background {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    #0A1529 0%,
+    #0F1B35 50%,
+    #1A2847 100%
+  );
+  overflow: hidden;
+}
+
+/* 🔵 AI GLOW EFFECT */
+.ai-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(91, 62, 255, 0.25),
+    transparent 40%
+  );
+  pointer-events: none;
+}
+
+/* 🔷 SECOND GLOW LAYER */
+.ai-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 70% 60%,
+    rgba(0, 212, 255, 0.15),
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+/* 📐 SUBTLE GRID PATTERN (CLEAN, NOT NOISY) */
+.grid-pattern {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 1px
+  );
+  background-size: 40px 40px;
+}
+
+/* 💬 CHAT UI (UPDATED) */
+.chat-canvas {
+  font-size: 16px;
+  background: var(--background);
+}
+
+/* 🔹 CHAT BACKGROUND */
+.chat-pattern {
+  background: linear-gradient(
+    135deg,
+    #0A1529,
+    #0F1B35
+  );
+}
+
+/* ✨ GLASS EFFECT */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 🔥 BUTTON GLOW */
+.btn-glow {
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+}
+
+/* 🚀 HOVER EFFECTS */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* 🧠 TEXT EFFECT */
+.gradient-text {
+  background: linear-gradient(90deg, #5B3EFF, #00D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 🚫 REMOVE OLD NOISY PATTERN */
+.hint-blur {
+  filter: blur(0.5px);
+  user-select: none;
+}
+
+/* 📁 FILE INPUT STYLING */
+input[type="file"] {
+  color: #FFFFFF;
+}
+
+input[type="file"]::file-selector-button {
+  background: linear-gradient(90deg, #5B3EFF, #00D4FF);
+  color: #FFFFFF;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-right: 12px;
+}
+
+input[type="file"]::file-selector-button:hover {
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+  transform: scale(1.05);
+}
